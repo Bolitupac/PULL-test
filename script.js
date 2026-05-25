@@ -45,13 +45,13 @@ function deleteLast() {
 
 function calculate() {
     if (operator === null || shouldResetScreen) return;
-    
+
     let result;
     const prev = parseFloat(previousInput);
     const current = parseFloat(currentInput);
-    
+
     if (isNaN(prev) || isNaN(current)) return;
-    
+
     switch (operator) {
         case '+':
             result = prev + current;
@@ -73,8 +73,8 @@ function calculate() {
         default:
             return;
     }
-    
-    currentInput = result.toString();
+
+    currentInput = Number(result.toFixed(2)).toString();
     operator = null;
     shouldResetScreen = true;
     updateDisplay();
