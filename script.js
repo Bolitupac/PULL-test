@@ -2,6 +2,7 @@ let currentInput = '0';
 let previousInput = '';
 let operator = null;
 let shouldResetScreen = false;
+let calculationHistory = [];
 
 const display = document.getElementById('display');
 
@@ -52,6 +53,8 @@ function calculate() {
 
     if (isNaN(prev) || isNaN(current)) return;
 
+    const operatorSymbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
     switch (operator) {
         case '+':
             result = prev + current;
@@ -74,8 +77,49 @@ function calculate() {
             return;
     }
 
+    const expression = `${previousInput} ${operatorSymbols[operator]} ${currentInput} = ${Number(result.toFixed(10))}`;
+    addToHistory(expression);
+
     currentInput = Number(result.toFixed(2)).toString();
     operator = null;
     shouldResetScreen = true;
     updateDisplay();
+}
+
+// ── Calculation History ──────────────────────────────────────────────────────
+
+function addToHistory(expression) {
+    calculationHistory.unshift(expression); // newest first
+    if (calculationHistory.length > 20) calculationHistory.pop(); // cap at 20 entries
+    renderHistory();
+}
+
+function clearHistory() {
+    calculationHistory = [];
+    renderHistory();
+}
+
+function useHistoryResult(value) {
+    currentInput = value;
+    shouldResetScreen = false;
+    updateDisplay();
+}
+
+function renderHistory() {
+    const historyList = document.getElementById('history-list');
+    if (!historyList) return;
+
+    if (calculationHistory.length === 0) {
+        historyList.innerHTML = '<li class="history-empty">No calculations yet</li>';
+        return;
+    }
+
+    historyList.innerHTML = calculationHistory.map((entry, i) => {
+        const result = entry.split('= ')[1];
+        return `
+          <li class="history-item" title="Tap result to reuse" onclick="useHistoryResult('${result}')">
+            <span class="history-expr">${entry.split('=')[0].trim()} =</span>
+            <span class="history-result">${result}</span>
+          </li>`;
+    }).join('');
 }

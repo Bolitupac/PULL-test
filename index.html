@@ -14,34 +14,48 @@
         <div class="header">
             <button id="mode-toggle-btn" class="mode-toggle" onclick="toggleMode()">Switch to Quadratic Solver</button>
         </div>
+
+        <!-- Standard Calculator -->
         <div class="calculator glass" id="standard-calculator">
             <div class="display" id="display">0</div>
             <div class="buttons">
                 <button class="btn col-2 action" onclick="clearDisplay()">AC</button>
                 <button class="btn action" onclick="deleteLast()">DEL</button>
-                <button class="btn operator" onclick="appendOperator('/')">/</button>
-                
+                <button class="btn operator" onclick="appendOperator('/')">÷</button>
+
                 <button class="btn" onclick="appendNumber('7')">7</button>
                 <button class="btn" onclick="appendNumber('8')">8</button>
                 <button class="btn" onclick="appendNumber('9')">9</button>
                 <button class="btn operator" onclick="appendOperator('*')">×</button>
-                
+
                 <button class="btn" onclick="appendNumber('4')">4</button>
                 <button class="btn" onclick="appendNumber('5')">5</button>
                 <button class="btn" onclick="appendNumber('6')">6</button>
-                <button class="btn operator" onclick="appendOperator('-')">-</button>
-                
+                <button class="btn operator" onclick="appendOperator('-')">−</button>
+
                 <button class="btn" onclick="appendNumber('1')">1</button>
                 <button class="btn" onclick="appendNumber('2')">2</button>
                 <button class="btn" onclick="appendNumber('3')">3</button>
                 <button class="btn operator" onclick="appendOperator('+')">+</button>
-                
+
                 <button class="btn col-2" onclick="appendNumber('0')">0</button>
                 <button class="btn" onclick="appendNumber('.')">.</button>
                 <button class="btn operator" onclick="calculate()">=</button>
             </div>
+
+            <!-- Calculation History Panel -->
+            <div class="history-panel">
+                <div class="history-header">
+                    <span class="history-title">📋 History</span>
+                    <button class="history-clear-btn" onclick="clearHistory()">Clear</button>
+                </div>
+                <ul id="history-list">
+                    <li class="history-empty">No calculations yet</li>
+                </ul>
+            </div>
         </div>
 
+        <!-- Quadratic Solver -->
         <div class="calculator glass quadratic-container" id="quadratic-solver" style="display: none;">
             <h2 class="title">Quadratic Equation</h2>
             <p class="subtitle">ax² + bx + c = 0</p>
